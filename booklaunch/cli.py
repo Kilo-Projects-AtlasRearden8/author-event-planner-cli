@@ -7,7 +7,7 @@ import sys
 from typing import Optional
 
 from . import storage
-from .dates import date_status, format_date, is_future_date, parse_date
+from .dates import date_status, parse_date
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -156,7 +156,7 @@ def cmd_task(args: argparse.Namespace) -> int:
     if args.done and args.not_done:
         print("Error: pass either --done or --not-done, not both.", file=sys.stderr)
         return 1
-    done = args.done
+    done = args.done or not args.not_done
     event = storage.set_task_done(events, args.name, args.task, done)
     if event is None:
         print(f"Error: event '{args.name}' or task '{args.task}' not found.", file=sys.stderr)

@@ -13,10 +13,12 @@ Files in this folder:
 - `booklaunch/dates.py` — date parsing, validation, and relative status (upcoming/today/past)
 - `booklaunch/storage.py` — JSON load/save, event CRUD, task done toggling, CSV export
 - `tests/test_dates.py` — pytest suite for the date logic
+- `tests/test_storage.py` — pytest suite for the storage layer (CRUD, export, invalid dates)
 - `pyproject.toml` — package metadata with `booklaunch` console script entry point
 - `README.md` — usage with copy-paste commands, credits Asdale Dynamics, LLC
 - `LICENSE` — MIT, Copyright (c) 2026 Asdale Dynamics, LLC
 - `STATUS.md` — this file
+- `.gitignore` — excludes caches, build artifacts, venv
 
 ## How to run it
 
@@ -47,8 +49,9 @@ Data is stored in `events.json` in the current folder by default; use `--data <p
 
 ## Verification results
 
-- `python3 -m pytest` — 12 passed (date parse, format, future/today/past checks, date_status)
-- CLI smoke test — add, list, show, task done, update status, CSV export, remove, and invalid-date rejection (`2027-02-30`) all behave correctly
+- `python3 -m pytest` — 24 passed (12 date-logic tests + 12 storage-layer tests)
+- `python3 -m py_compile` — all modules compile cleanly
+- CLI smoke test — add, list, show, task done (default done when no flag passed), update status, CSV export, remove, and invalid-date rejection (`2027-02-30`) all behave correctly
 - `pip install` into a clean venv succeeds and the `booklaunch` console script works
 - Runs offline; no API keys, secrets, or personal data in any file
 
