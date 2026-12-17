@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "booklaunch"
+version = "1.0.0"
+description = "Local-first CLI for indie authors to plan book launches and signing events."
+requires-python = ">=3.9"
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Asdale Dynamics, LLC"}]
+
+[project.scripts]
+booklaunch = "booklaunch.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["booklaunch*"]

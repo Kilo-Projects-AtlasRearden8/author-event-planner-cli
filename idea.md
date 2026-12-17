@@ -1,0 +1,6 @@
+Problem: Indie authors planning a book launch and local signings have no lightweight tool to track events, venues, dates, tasks, and status in one place; for example, Dylan Asdale is launching "The Massive AI Manual" and has a KDP release date, three bookstore signing events, and a podcast tour with tasks like "order author copies" and "print flyers," but nothing to tie dates to venues and task status together.
+Who: Indie authors and self-publishers (e.g., KDP authors) running their own book launches and signing events, starting with Dylan Asdale / Asdale Dynamics, LLC.
+Today: They cope with spreadsheets, paper notebooks, or memory, which hurts because dates get disconnected from venues, tasks lack status, signing prep is forgotten, and there is no CSV export to share with a virtual assistant or print for the day of an event.
+Alternatives: (1) Google Sheets — flexible but has no date validation, no status workflow, and no local-first JSON storage; (2) Notion — overkill for a single author, requires an account and internet, and cannot export a simple per-event CSV offline.
+Why this wins: A tiny local-first Python CLI stores everything in JSON on the author's machine, validates event dates, tracks per-task status, and exports CSV with copy-paste commands — no account, no keys, no network.
+VERDICT: BUILD
